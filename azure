@@ -1,0 +1,37 @@
+import java.util.*;
+class  ArmStrongNumber
+{
+	public static void main(String[] args) 
+	{
+		Scanner s= new Scanner(System.in);
+		int n=s.nextInt();
+		int org=n; // We use this orginal variable to store orginal n value since we are working on it in while loop and it becomes zero after the loop end
+		int size=0;
+		int sum=0; // This variable is used to store the summation of power of every digit with interger size times.
+		
+		while(n>0) //This while loop is to know the size (Number of digits) in the given Integer.
+		{
+			size++;
+			n/=10;
+		}
+		n=org;  //we reintilize "n" with it's original value
+		while(n>0) //This while loop will run till n becomes zero
+		{
+			int ld=n%10;  //Storing last digit in ld variable
+			int product=ld; //product variable is to store the result of the last digit with power of the size of the Given interger
+			int track=1;  // we want to run the below while loop till the size of the Integer so to track how many times
+			// we run use this track variable, we intilisize it 1 and run the loop less than size since we already stored one time "ld"
+			// value in product so we run the loop remain times ((sizes-1) times) .Every time the loop run we will increase times
+			while(track<size)
+			{
+				product*=ld;
+				track++;
+			}
+			//After we calculate the product we will add it in the sum 
+			sum+=product;
+			n/=10; //we will update n and remove the last digit of n since we already worked on it.
+		}
+		if(sum==org) System.out.println("Yes the given "+org+" number is an ArmStrong Number...");
+		else System.out.println("No the given "+org+" number is not a ArmStrong Number..."); 
+	}
+}
